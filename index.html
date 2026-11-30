@@ -1139,7 +1139,7 @@ name=name||('Survivor'+Math.floor(1000+Math.random()*9000));
 function load(){try{var r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)return r}catch(e){}
   var n=Date.now();return[{id:'s1',c:'general',u:'exodus-bot',n:'Exodus Bot',t:'Welcome to Exodus. Everything is quiet... but is it?',ts:n-6e4,rx:{}},{id:'s2',c:'lore',u:'exodus-bot',n:'Exodus Bot',t:'Only the strongest faction owns the netherite.',ts:n-5e4,rx:{}},{id:'s3',c:'builds',u:'exodus-bot',n:'Exodus Bot',t:'Share your builds here. Click + to attach an image.',ts:n-4e4,rx:{}},{id:'s4',c:'memes',u:'exodus-bot',n:'Exodus Bot',t:'Keep it fun. Reply and react to anything.',ts:n-3e4,rx:{}}]}
 /* ==== SET THIS: your Firebase Realtime Database URL, e.g. https://your-project-default-rtdb.firebaseio.com ==== */
-var CHAT_DB='';
+var CHAT_DB='https://official-exodus-smp-default-rtdb.europe-west1.firebasedatabase.app';
 var DB=(window.EXODUS_CHAT_DB||CHAT_DB||'').replace(/\/+$/,''),LIVE=!!DB,base=DB+'/chat/messages',store={},EM=['\uD83D\uDD25','\uD83D\uDC4D','\uD83D\uDE02','\uD83C\uDF89','\uD83D\uDC80'],killed={},lastSend=0,firstEv=true;
 var IMG=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
 function setp(parts,val){var o=store;for(var i=0;i<parts.length-1;i++){if(o[parts[i]]==null||typeof o[parts[i]]!=='object')o[parts[i]]={};o=o[parts[i]]}var k=parts[parts.length-1];if(val===null)delete o[k];else o[k]=val}

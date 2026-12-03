@@ -265,6 +265,22 @@ html{background:#07050a}
 @keyframes dust{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 .pc .hint{display:block;color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:-6px 0 12px;opacity:.7}
 @media (prefers-reduced-motion:reduce){.fx.grain,.fx.leak,.intro{animation:none}.intro{display:none}}
+/* ===== christmas hats with twinkling lights ===== */
+.pc .stage{height:340px}
+.hx i{backface-visibility:hidden}
+.hx i.fur{background-image:conic-gradient(rgba(120,140,170,.11) 25%,transparent 0 50%,rgba(120,140,170,.11) 0 75%,transparent 0);background-size:14px 14px}
+.hx i.knit{background-image:conic-gradient(rgba(255,255,255,.09) 25%,transparent 0 50%,rgba(0,0,0,.1) 0 75%,transparent 0);background-size:14px 14px}
+.hx i.bl{animation:tw 1.5s ease-in-out infinite;animation-delay:var(--d,0s)}
+.fig.jumping .hx i.bl{animation-duration:.4s}
+.hat{animation:hatsway 3.2s ease-in-out infinite alternate;transform-origin:50% 100%}
+.hg.sway{animation:tipsway 2.4s ease-in-out infinite alternate}
+.hg.pp{animation:pomp 1.1s ease-in-out infinite alternate}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes hatsway{from{transform:rotateZ(-1.2deg) rotateX(.8deg)}to{transform:rotateZ(1.4deg) rotateX(-.8deg)}}
+@keyframes tipsway{from{transform:rotateZ(-4deg)}to{transform:rotateZ(8deg)}}
+@keyframes pomp{from{transform:rotateZ(-7deg) translateY(-1px)}to{transform:rotateZ(8deg) translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.hat,.hg,.hx i.bl{animation:none}}
+
 
 .screen{transition:aspect-ratio 1s cubic-bezier(.7,0,.2,1)}
 .screen.started{aspect-ratio:1920/788}
@@ -634,6 +650,9 @@ footer a{color:var(--red);font-weight:700}
 #blog details p{padding:0 20px 16px;margin:0}
 #blog .cta{justify-content:flex-start;margin-top:20px}
 #blog .ipbtn{margin:18px 0 0}
+.grid4.g3{grid-template-columns:repeat(3,1fr);max-width:900px;margin:0 auto}
+@media (max-width:860px){.grid4.g3{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid4.g3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -714,13 +733,12 @@ footer a{color:var(--red);font-weight:700}
   <section id="protags">
     <div class="wrap">
       <div class="eyebrow">Watch</div>
-      <h2>The 4 Protags</h2>
-      <p class="lede">Follow the four protagonists.</p>
-      <div class="grid4">
+      <h2>The 3 Protags</h2>
+      <p class="lede">Follow the three protagonists.</p>
+      <div class="grid4 g3">
         <article class="card pc" data-skin="_sp0x3l_" data-slim="1"><div class="stage" aria-hidden="true"></div><h3>SP0X3L</h3><p class="ign">_sp0x3l_</p><span class="hint">Click to jump</span><a class="btn ghost sm" href="https://www.youtube.com/@SP0X3Lmc" target="_blank" rel="noopener">Watch on YouTube</a></article>
         <article class="card pc" data-skin="VidavAFK"><div class="stage" aria-hidden="true"></div><h3>Vidav</h3><p class="ign">VidavAFK</p><span class="hint">Click to jump</span><a class="btn ghost sm" href="https://www.youtube.com/@VidavAFK" target="_blank" rel="noopener">Watch on YouTube</a></article>
         <article class="card pc" data-skin="JustJan061212"><div class="stage" aria-hidden="true"></div><h3>JustJan</h3><p class="ign">JustJan061212</p><span class="hint">Click to jump</span><a class="btn ghost sm" href="https://www.youtube.com/@JustJanmc" target="_blank" rel="noopener">Watch on YouTube</a></article>
-        <article class="card pc" data-skin="Katzyka" data-slim="1"><div class="stage" aria-hidden="true"></div><h3>Katzyka</h3><p class="ign">Katzyka</p><span class="hint">Click to jump</span><a class="btn ghost sm" href="https://www.youtube.com/@KatzykaMC" target="_blank" rel="noopener">Watch on YouTube</a></article>
       </div>
     </div>
   </section>
@@ -852,6 +870,64 @@ function box(w,h,d,u,v,url,th){
     el.appendChild(i);}
   return el;
 }
+
+/* ---- santa hat + fairy lights (voxel blocks parented to the head so they follow it) ---- */
+function shade(hex,k){var n=parseInt(hex.slice(1),16);function c(v){return Math.max(0,Math.min(255,Math.round(v*k)))}return 'rgb('+c(n>>16&255)+','+c(n>>8&255)+','+c(n&255)+')'}
+var LIT={front:1,right:.8,left:.72,top:1.12,bottom:.5,back:.62};
+function cbox(cx,cy,cz,w,h,d,col,o){
+  o=o||{};var el=document.createElement('div');el.className='bx hx';
+  el.style.cssText='left:'+(cx-w/2)*S+'px;top:'+(cy-h/2)*S+'px;width:'+w*S+'px;height:'+h*S+'px;transform:translateZ('+cz*S+'px)';
+  if(o.d!==undefined)el.style.setProperty('--d',o.d+'s');
+  var F={front:[w,h,'translateZ('+d*S/2+'px)'],back:[w,h,'rotateY(180deg) translateZ('+d*S/2+'px)'],right:[d,h,'rotateY(-90deg) translateZ('+w*S/2+'px)'],left:[d,h,'rotateY(90deg) translateZ('+w*S/2+'px)'],top:[w,d,'rotateX(90deg) translateZ('+h*S/2+'px)'],bottom:[w,d,'rotateX(-90deg) translateZ('+h*S/2+'px)']};
+  (o.faces||Object.keys(F)).forEach(function(k){
+    var f=F[k],i=document.createElement('i'),lit=o.glow?.82+.18*LIT[k]:LIT[k];
+    i.style.cssText='width:'+f[0]*S+'px;height:'+f[1]*S+'px;left:'+(w-f[0])*S/2+'px;top:'+(h-f[1])*S/2+'px;background-color:'+shade(col,lit)+';transform:'+f[2]+(o.glow?';box-shadow:0 0 '+o.glow+'px '+col+',0 0 2px #fff8':'');
+    if(o.cls)i.className=o.cls;
+    el.appendChild(i);
+  });
+  return el;
+}
+function grp(cls,ox,oy){var g=document.createElement('div');g.className='part hg '+cls;g.style.cssText='left:0;top:0;width:'+8*S+'px;height:'+8*S+'px;transform-origin:'+ox*S+'px '+oy*S+'px';return g}
+var RED='#d3202d',WHITE='#f7f4ee',WIRE='#1f5a2c',LCOL=['#ff3b3b','#ffd23f','#35ff82','#3fa9ff','#ff5ce1'],bn=0;
+function bulb(g,x,y,z){var c=LCOL[bn%5];g.appendChild(cbox(x,y,z,1.5,1.9,1.5,c,{faces:['front','right','left','top'],glow:9,cls:'bl',d:-(bn*.31)%1.5}));bn++}
+function ring(g,cx,cy,cz,w,d){
+  var wy=cy-.35,hw=w/2+.3,hd=d/2+.3,W=2*hw,D=2*hd,L=2*(W+D),n=Math.max(5,Math.round(L/3.2)),fc=['front','right','left','top'];
+  g.appendChild(cbox(cx,wy,cz+hd,W+.3,.3,.3,WIRE,{faces:fc}));
+  g.appendChild(cbox(cx,wy,cz-hd,W+.3,.3,.3,WIRE,{faces:fc}));
+  g.appendChild(cbox(cx-hw,wy,cz,.3,.3,D+.3,WIRE,{faces:fc}));
+  g.appendChild(cbox(cx+hw,wy,cz,.3,.3,D+.3,WIRE,{faces:fc}));
+  for(var i=0;i<n;i++){var q=perim(s0(i,n,L),cx,cz,hw,hd);bulb(g,q[0],wy+.85+(i%2?.5:0),q[1])}
+}
+function s0(i,n,L){return (i+.5)*L/n}
+function perim(s,cx,cz,hw,hd){var W=2*hw,D=2*hd,L=2*(W+D);s=((s%L)+L)%L;
+  if(s<W)return[cx-hw+s,cz+hd];if(s<W+D)return[cx+hw,cz+hd-(s-W)];if(s<2*W+D)return[cx+hw-(s-W-D),cz-hd];return[cx-hw,cz-hd+(s-2*W-D)]}
+var TIERS=[[-1,-4,4.1,-.1,4.1],[-4,-6.5,3.1,-.4,4.6],[-6.5,-9,2.2,-.8,5.2]];
+function helix(g){
+  var turns=2.6,y0=-1.3,y1=-8.6,steps=84,fc=['front','right','left','top'],acc=0,last=null;
+  for(var i=0;i<=steps;i++){
+    var u=i/steps,y=y0+(y1-y0)*u,t=TIERS[y>-4?0:(y>-6.5?1:2)],hw=t[2]+.3,hd=t[2]+.3,L=8*hw,
+        q=perim(u*turns*L*1.0+L*.1,t[4],t[3],hw,hd);
+    // wire dot
+    g.appendChild(cbox(q[0],y,q[1],.4,.4,.4,WIRE,{faces:fc}));
+    if(i%3===1)bulb(g,q[0],y+.95,q[1]);
+  }
+}
+function addHat(head){
+  var hat=document.createElement('div');hat.className='part hat';hat.style.cssText='left:0;top:0;width:'+8*S+'px;height:'+8*S+'px';
+  hat.appendChild(cbox(4,-.4,0,10.2,2,10.2,WHITE,{cls:'fur'}));
+  hat.appendChild(cbox(4.1,-2.5,-.1,8.2,3.2,8.2,RED,{cls:'knit'}));
+  hat.appendChild(cbox(4.6,-5,-.4,6.2,3.2,6.2,RED,{cls:'knit'}));
+  hat.appendChild(cbox(5.2,-7.5,-.8,4.2,3.2,4.2,RED,{cls:'knit'}));
+  ring(hat,4,-.4,0,10.2,10.2);
+  helix(hat);
+  var tip=grp('tip',5.8,-8.9),sw=grp('sway',5.8,-8.9),pp=grp('pp',8.4,-8);
+  sw.appendChild(cbox(7.0,-9,-1.1,3.2,2.8,3.2,RED,{cls:'knit'}));
+  bulb(sw,7.4,-7.8,.6);
+  pp.appendChild(cbox(8.8,-6.7,-1.2,3.6,3.6,3.6,WHITE,{cls:'fur'}));
+  sw.appendChild(pp);tip.appendChild(sw);hat.appendChild(tip);
+  head.appendChild(hat);
+  return tip;
+}
 function build(stage,url,nw,nh,slim){
   var th=64*nh/nw,legacy=th<64,fig=document.createElement('div');fig.className='fig';
   fig.style.width=16*S+'px';fig.style.height=32*S+'px';
@@ -867,7 +943,7 @@ function build(stage,url,nw,nh,slim){
       o.style.transform='scale3d('+(w+1)/w+','+(p.h+1)/p.h+','+(p.d+1)/p.d+')';
       el.appendChild(o);
     }
-    fig.appendChild(el);parts[p.n]=el;
+    if(p.n==='head')parts.tip=addHat(el);fig.appendChild(el);parts[p.n]=el;
   });
   stage.appendChild(fig);
   return {fig:fig,parts:parts,stage:stage,cx:0,cy:0,tx:0,ty:0};
@@ -905,6 +981,7 @@ function tick(t){
     var jy=0,k=0;if(f.j!==undefined){k=(t-f.j)/800;if(k>=1)f.j=undefined;else jy=Math.sin(k*Math.PI)*105}
     f.stage.style.setProperty('--js',1-jy/130);
     f.fig.style.transform='translateY('+(-jy)+'px) rotateY('+f.cx*24+'deg)';
+    if(f.parts.tip){f.parts.tip.style.transform='rotateZ('+(-jy*.45)+'deg)';var jm=jy>0;if(jm!==f.jm){f.jm=jm;f.fig.classList.toggle('jumping',jm)}}
     f.parts.head.style.transform='rotateY('+f.cx*42+'deg) rotateX('+(-f.cy*28)+'deg)';
     var sw=Math.sin(t/900+i)*3;
     var ar=jy*1.5;f.parts.ra.style.transform='rotateX('+(sw+ar)+'deg)';f.parts.rl.style.transform='rotateX('+(jy*.35)+'deg)';f.parts.ll.style.transform='rotateX('+(-jy*.25)+'deg)';

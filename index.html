@@ -265,21 +265,21 @@ html{background:#07050a}
 @keyframes dust{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 .pc .hint{display:block;color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:-6px 0 12px;opacity:.7}
 @media (prefers-reduced-motion:reduce){.fx.grain,.fx.leak,.intro{animation:none}.intro{display:none}}
-/* ===== christmas hats with twinkling lights ===== */
+/* ===== smooth christmas hats with twinkling lights ===== */
 .pc .stage{height:340px}
-.hx i{backface-visibility:hidden}
-.hx i.fur{background-image:conic-gradient(rgba(120,140,170,.11) 25%,transparent 0 50%,rgba(120,140,170,.11) 0 75%,transparent 0);background-size:14px 14px}
-.hx i.knit{background-image:conic-gradient(rgba(255,255,255,.09) 25%,transparent 0 50%,rgba(0,0,0,.1) 0 75%,transparent 0);background-size:14px 14px}
-.hx i.bl{animation:tw 1.5s ease-in-out infinite;animation-delay:var(--d,0s)}
-.fig.jumping .hx i.bl{animation-duration:.4s}
-.hat{animation:hatsway 3.2s ease-in-out infinite alternate;transform-origin:50% 100%}
-.hg.sway{animation:tipsway 2.4s ease-in-out infinite alternate}
-.hg.pp{animation:pomp 1.1s ease-in-out infinite alternate}
-@keyframes tw{0%,100%{opacity:1}50%{opacity:.4}}
-@keyframes hatsway{from{transform:rotateZ(-1.2deg) rotateX(.8deg)}to{transform:rotateZ(1.4deg) rotateX(-.8deg)}}
-@keyframes tipsway{from{transform:rotateZ(-4deg)}to{transform:rotateZ(8deg)}}
-@keyframes pomp{from{transform:rotateZ(-7deg) translateY(-1px)}to{transform:rotateZ(8deg) translateY(2px)}}
-@media (prefers-reduced-motion:reduce){.hat,.hg,.hx i.bl{animation:none}}
+.hat{animation:hatsway 3.4s ease-in-out infinite alternate;transform-origin:50% 100%}
+.hat .sl{position:absolute;left:-27px;top:-86px;width:220px;height:192px;transform-origin:0 0;background-repeat:no-repeat;background-size:100% 100%;backface-visibility:visible}
+.hat .disc{position:absolute;width:76px;height:76px;border-radius:50%;left:-10px;background:radial-gradient(circle at 50% 50%,#fff 40%,#e3e9f1 100%);transform:rotateX(90deg)}
+.hat .lt{position:absolute;left:-27px;top:-86px;width:110px;height:96px}
+.hat .lt .g{position:absolute;inset:0;animation:tw 1.4s ease-in-out infinite;will-change:opacity}
+.hat .lt b{position:absolute;width:8px;height:11px;border-radius:50% 50% 46% 46%}
+.fig.jumping .hat .lt .g{animation-duration:.35s}
+.hat .tipw{position:absolute;left:-27px;top:-86px;width:110px;height:96px;transform-origin:90px 36px}
+.hat .pp{position:absolute;left:86px;top:34px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fff 0,#eef2f8 38%,#aebbd1 100%);box-shadow:0 0 0 1px rgba(110,130,165,.55),0 3px 5px rgba(60,70,100,.3);transform-origin:13px -2px}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes hatsway{from{transform:rotateZ(-1.2deg)}to{transform:rotateZ(1.4deg)}}
+@keyframes pomp{from{transform:rotateZ(-14deg)}to{transform:rotateZ(16deg)}}
+@media (prefers-reduced-motion:reduce){.hat,.hat .lt .g{animation:none}}
 
 
 .screen{transition:aspect-ratio 1s cubic-bezier(.7,0,.2,1)}
@@ -871,62 +871,44 @@ function box(w,h,d,u,v,url,th){
   return el;
 }
 
-/* ---- santa hat + fairy lights (voxel blocks parented to the head so they follow it) ---- */
-function shade(hex,k){var n=parseInt(hex.slice(1),16);function c(v){return Math.max(0,Math.min(255,Math.round(v*k)))}return 'rgb('+c(n>>16&255)+','+c(n>>8&255)+','+c(n&255)+')'}
-var LIT={front:1,right:.8,left:.72,top:1.12,bottom:.5,back:.62};
-function cbox(cx,cy,cz,w,h,d,col,o){
-  o=o||{};var el=document.createElement('div');el.className='bx hx';
-  el.style.cssText='left:'+(cx-w/2)*S+'px;top:'+(cy-h/2)*S+'px;width:'+w*S+'px;height:'+h*S+'px;transform:translateZ('+cz*S+'px)';
-  if(o.d!==undefined)el.style.setProperty('--d',o.d+'s');
-  var F={front:[w,h,'translateZ('+d*S/2+'px)'],back:[w,h,'rotateY(180deg) translateZ('+d*S/2+'px)'],right:[d,h,'rotateY(-90deg) translateZ('+w*S/2+'px)'],left:[d,h,'rotateY(90deg) translateZ('+w*S/2+'px)'],top:[w,d,'rotateX(90deg) translateZ('+h*S/2+'px)'],bottom:[w,d,'rotateX(-90deg) translateZ('+h*S/2+'px)']};
-  (o.faces||Object.keys(F)).forEach(function(k){
-    var f=F[k],i=document.createElement('i'),lit=o.glow?.82+.18*LIT[k]:LIT[k];
-    i.style.cssText='width:'+f[0]*S+'px;height:'+f[1]*S+'px;left:'+(w-f[0])*S/2+'px;top:'+(h-f[1])*S/2+'px;background-color:'+shade(col,lit)+';transform:'+f[2]+(o.glow?';box-shadow:0 0 '+o.glow+'px '+col+',0 0 2px #fff8':'');
-    if(o.cls)i.className=o.cls;
-    el.appendChild(i);
-  });
-  return el;
-}
-function grp(cls,ox,oy){var g=document.createElement('div');g.className='part hg '+cls;g.style.cssText='left:0;top:0;width:'+8*S+'px;height:'+8*S+'px;transform-origin:'+ox*S+'px '+oy*S+'px';return g}
-var RED='#d3202d',WHITE='#f7f4ee',WIRE='#1f5a2c',LCOL=['#ff3b3b','#ffd23f','#35ff82','#3fa9ff','#ff5ce1'],bn=0;
-function bulb(g,x,y,z){var c=LCOL[bn%5];g.appendChild(cbox(x,y,z,1.5,1.9,1.5,c,{faces:['front','right','left','top'],glow:9,cls:'bl',d:-(bn*.31)%1.5}));bn++}
-function ring(g,cx,cy,cz,w,d){
-  var wy=cy-.35,hw=w/2+.3,hd=d/2+.3,W=2*hw,D=2*hd,L=2*(W+D),n=Math.max(5,Math.round(L/3.2)),fc=['front','right','left','top'];
-  g.appendChild(cbox(cx,wy,cz+hd,W+.3,.3,.3,WIRE,{faces:fc}));
-  g.appendChild(cbox(cx,wy,cz-hd,W+.3,.3,.3,WIRE,{faces:fc}));
-  g.appendChild(cbox(cx-hw,wy,cz,.3,.3,D+.3,WIRE,{faces:fc}));
-  g.appendChild(cbox(cx+hw,wy,cz,.3,.3,D+.3,WIRE,{faces:fc}));
-  for(var i=0;i<n;i++){var q=perim(s0(i,n,L),cx,cz,hw,hd);bulb(g,q[0],wy+.85+(i%2?.5:0),q[1])}
-}
-function s0(i,n,L){return (i+.5)*L/n}
-function perim(s,cx,cz,hw,hd){var W=2*hw,D=2*hd,L=2*(W+D);s=((s%L)+L)%L;
-  if(s<W)return[cx-hw+s,cz+hd];if(s<W+D)return[cx+hw,cz+hd-(s-W)];if(s<2*W+D)return[cx+hw-(s-W-D),cz-hd];return[cx-hw,cz-hd+(s-2*W-D)]}
-var TIERS=[[-1,-4,4.1,-.1,4.1],[-4,-6.5,3.1,-.4,4.6],[-6.5,-9,2.2,-.8,5.2]];
-function helix(g){
-  var turns=2.6,y0=-1.3,y1=-8.6,steps=84,fc=['front','right','left','top'],acc=0,last=null;
-  for(var i=0;i<=steps;i++){
-    var u=i/steps,y=y0+(y1-y0)*u,t=TIERS[y>-4?0:(y>-6.5?1:2)],hw=t[2]+.3,hd=t[2]+.3,L=8*hw,
-        q=perim(u*turns*L*1.0+L*.1,t[4],t[3],hw,hd);
-    // wire dot
-    g.appendChild(cbox(q[0],y,q[1],.4,.4,.4,WIRE,{faces:fc}));
-    if(i%3===1)bulb(g,q[0],y+.95,q[1]);
+/* ---- smooth santa hat: a few layered vector slices + round pompom + fairy lights ---- */
+var HAT_BODY='M24 82C22 50 42 22 68 14C84 9 99 17 101 34L91 38C88 31 80 30 74 35C64 44 72 64 87 82Z';
+var SWAGS=[[[24,72],[54,92],[88,72],6],[[28,56],[54,74],[80,56],5],[[36,40],[58,56],[76,40],4],[[20,82],[55,90],[90,82],6]];
+var LC=['#ff3b3b','#ffd23f','#35ff82','#3fa9ff','#ff5ce1'];
+function q(P,t){var u=1-t;return[u*u*P[0][0]+2*u*t*P[1][0]+t*t*P[2][0],u*u*P[0][1]+2*u*t*P[1][1]+t*t*P[2][1]]}
+function sh(c,k){return 'rgb('+c.map(function(v){return Math.round(v*k)}).join(',')+')'}
+function hatSvg(k,detail){
+  var r=[211,32,45],w=[247,244,238],s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 96" width="220" height="192"><defs>'+
+  '<linearGradient id="r" x1="0" x2="1"><stop offset="0" stop-color="'+sh([240,70,78],k)+'"/><stop offset=".5" stop-color="'+sh(r,k)+'"/><stop offset="1" stop-color="'+sh([150,16,34],k)+'"/></linearGradient>'+
+  '<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+sh(w,k)+'"/><stop offset="1" stop-color="'+sh([205,214,228],k)+'"/></linearGradient></defs>'+
+  '<path d="'+HAT_BODY+'" fill="url(#r)"/>';
+  if(detail){
+    s+='<path d="M30 76C30 50 46 28 68 20" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-linecap="round"/>';
+    s+='<path d="M78 70C70 56 68 46 76 38" fill="none" stroke="rgba(90,0,20,.22)" stroke-width="2.5" stroke-linecap="round"/>';
+    SWAGS.forEach(function(P){s+='<path d="M'+P[0]+'Q'+P[1]+' '+P[2]+'" fill="none" stroke="#1f6a35" stroke-width="1.4" stroke-linecap="round"/>'});
   }
+  s+='<rect x="15" y="74" width="80" height="17" rx="8.5" fill="url(#w)"/>';
+  if(detail)s+='<path d="M22 77.5H88" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"/>';
+  return s+'</svg>';
 }
+var HV=null;
+function hatUris(){if(HV)return HV;function u(k,d){return 'url("data:image/svg+xml;utf8,'+encodeURIComponent(hatSvg(k,d))+'")'}HV={f:u(1,1),a:u(.93,0),b:u(.8,0),c:u(.64,0)};return HV}
 function addHat(head){
-  var hat=document.createElement('div');hat.className='part hat';hat.style.cssText='left:0;top:0;width:'+8*S+'px;height:'+8*S+'px';
-  hat.appendChild(cbox(4,-.4,0,10.2,2,10.2,WHITE,{cls:'fur'}));
-  hat.appendChild(cbox(4.1,-2.5,-.1,8.2,3.2,8.2,RED,{cls:'knit'}));
-  hat.appendChild(cbox(4.6,-5,-.4,6.2,3.2,6.2,RED,{cls:'knit'}));
-  hat.appendChild(cbox(5.2,-7.5,-.8,4.2,3.2,4.2,RED,{cls:'knit'}));
-  ring(hat,4,-.4,0,10.2,10.2);
-  helix(hat);
-  var tip=grp('tip',5.8,-8.9),sw=grp('sway',5.8,-8.9),pp=grp('pp',8.4,-8);
-  sw.appendChild(cbox(7.0,-9,-1.1,3.2,2.8,3.2,RED,{cls:'knit'}));
-  bulb(sw,7.4,-7.8,.6);
-  pp.appendChild(cbox(8.8,-6.7,-1.2,3.6,3.6,3.6,WHITE,{cls:'fur'}));
-  sw.appendChild(pp);tip.appendChild(sw);hat.appendChild(tip);
-  head.appendChild(hat);
-  return tip;
+  var V=hatUris(),hat=document.createElement('div');hat.className='part hat';hat.style.cssText='left:0;top:0;width:56px;height:56px';
+  var zs=[-28,-21,-14,-7,0,7,14,21,28];
+  zs.forEach(function(z){var d=document.createElement('div');d.className='sl';
+    d.style.backgroundImage=z===28?V.f:(z>=14?V.a:(z>=-7?V.b:V.c));
+    d.style.transform='translateZ('+z+'px) scale(.5)';hat.appendChild(d)});
+  [-12,-4,4].forEach(function(y,i){var d=document.createElement('div');d.className='disc';d.style.top=(y-38)+'px';d.style.filter=i===2?'brightness(.82)':'none';hat.appendChild(d)});
+  var lt=document.createElement('div');lt.className='lt';lt.style.transform='translateZ(29px)';
+  var gs=[];for(var g=0;g<4;g++){var e=document.createElement('div');e.className='g';e.style.animationDuration=(1.2+g*.27)+'s';e.style.animationDelay=(-g*.41)+'s';lt.appendChild(e);gs.push(e)}
+  var n=0;SWAGS.forEach(function(P){for(var i=0;i<P[3];i++){var p=q(P,(i+.5)/P[3]),c=LC[n%5],b=document.createElement('b');
+    b.style.cssText='left:'+(p[0]-4)+'px;top:'+(p[1]+.5)+'px;background:radial-gradient(circle at 38% 30%,#fff 0,'+c+' 48%,'+c+' 100%);box-shadow:0 0 6px 2px '+c;
+    gs[n%4].appendChild(b);n++}});
+  hat.appendChild(lt);
+  var tip=document.createElement('div');tip.className='tipw';tip.style.transform='translateZ(32px)';
+  var pp=document.createElement('div');pp.className='pp';tip.appendChild(pp);hat.appendChild(tip);
+  head.appendChild(hat);return tip;
 }
 function build(stage,url,nw,nh,slim){
   var th=64*nh/nw,legacy=th<64,fig=document.createElement('div');fig.className='fig';
@@ -981,7 +963,7 @@ function tick(t){
     var jy=0,k=0;if(f.j!==undefined){k=(t-f.j)/800;if(k>=1)f.j=undefined;else jy=Math.sin(k*Math.PI)*105}
     f.stage.style.setProperty('--js',1-jy/130);
     f.fig.style.transform='translateY('+(-jy)+'px) rotateY('+f.cx*24+'deg)';
-    if(f.parts.tip){f.parts.tip.style.transform='rotateZ('+(-jy*.45)+'deg)';var jm=jy>0;if(jm!==f.jm){f.jm=jm;f.fig.classList.toggle('jumping',jm)}}
+    if(f.parts.tip){f.parts.tip.style.transform='translateZ(32px) rotateZ('+(Math.sin(t/430+i)*11-jy*.45)+'deg)';var jm=jy>0;if(jm!==f.jm){f.jm=jm;f.fig.classList.toggle('jumping',jm)}}
     f.parts.head.style.transform='rotateY('+f.cx*42+'deg) rotateX('+(-f.cy*28)+'deg)';
     var sw=Math.sin(t/900+i)*3;
     var ar=jy*1.5;f.parts.ra.style.transform='rotateX('+(sw+ar)+'deg)';f.parts.rl.style.transform='rotateX('+(jy*.35)+'deg)';f.parts.ll.style.transform='rotateX('+(-jy*.25)+'deg)';
